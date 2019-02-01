@@ -1,0 +1,11 @@
+.config
+.idea
+cmake-build-debug
+cmake-build-release
+CMakeFiles
+CMakeCache.txt
+*.so
+cmake-build-*
+Makefile
+cmake_install.cmake
+install_manifest.txt
