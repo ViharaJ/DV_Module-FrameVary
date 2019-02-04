@@ -3,7 +3,7 @@
 
 #include <caer-sdk/module.hpp>
 
-class ExampleModule : public caer::BaseModule {
+class ExampleModule : public dv::BaseModule {
 private:
     long numberOfPositiveEvents = 0;
     long numberOfNegativeEvents = 0;
@@ -21,8 +21,8 @@ public:
         return "This is an example module that counts events and logs the number of events to dv";
     }
 
-    static void getConfigOptions(std::map<std::string, caer::ConfigOption> &config) {
-        config["printInterval"] = caer::ConfigOption::integerOption(
+    static void getConfigOptions(std::map<std::string, dv::ConfigOption> &config) {
+        config["printInterval"] = dv::ConfigOption::integerOption(
                 "Interval in number of events in which the count should be printed", 10000);
     }
 
