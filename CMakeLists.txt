@@ -41,8 +41,10 @@ link_directories(${CAER_LIBDIRS})
 message(STATUS "Include directories: ${CAER_INCDIRS}")
 message(STATUS "Link directories: ${CAER_LIBDIRS}")
 
+set(DV_MODULES_DIR /usr/share/dv/modules)
+
 # Set full RPATH, modules are libraries for cAER
-set(CMAKE_INSTALL_RPATH ${CAER_MODULES_DIR})
+set(CMAKE_INSTALL_RPATH ${DV_MODULES_DIR})
 
 # Add files to compile
 add_library(${PROJECT_NAME} SHARED ExampleModule.cpp ExampleModule.h)
@@ -50,4 +52,4 @@ add_library(${PROJECT_NAME} SHARED ExampleModule.cpp ExampleModule.h)
 target_link_libraries(${PROJECT_NAME} ${CAER_LIBS})
 
 
-install(TARGETS ${PROJECT_NAME} DESTINATION ${CAER_MODULES_DIR})
+install(TARGETS ${PROJECT_NAME} DESTINATION ${DV_MODULES_DIR})

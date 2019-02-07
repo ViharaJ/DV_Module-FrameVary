@@ -1,7 +1,7 @@
 #ifndef DV_EXAMPLE_MODULE_CPP_LIBRARY_H
 #define DV_EXAMPLE_MODULE_CPP_LIBRARY_H
 
-#include <caer-sdk/module.hpp>
+#include <dv-sdk/module.hpp>
 
 class ExampleModule : public dv::BaseModule {
 private:
