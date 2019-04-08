@@ -3,22 +3,22 @@ CMAKE_MINIMUM_REQUIRED(VERSION 2.8.12)
 
 # General build settings
 IF (NOT CMAKE_BUILD_TYPE)
-    SET(CMAKE_BUILD_TYPE "Release" CACHE STRING "Possible build types: None Debug Release RelWithDebInfo MinSizeRel")
+	SET(CMAKE_BUILD_TYPE "Release" CACHE STRING "Possible build types: None Debug Release RelWithDebInfo MinSizeRel")
 ENDIF()
 
 IF (NOT CMAKE_INSTALL_PREFIX)
-    IF (UNIX AND NOT APPLE)
-        SET(CMAKE_INSTALL_PREFIX "/usr" CACHE STRING "CMake default install prefix, set to /usr on Unix/Linux")
-    ELSE()
-        MESSAGE(FATAL_ERROR "CMAKE_INSTALL_PREFIX is not set")
-    ENDIF()
+	IF (UNIX AND NOT APPLE)
+		SET(CMAKE_INSTALL_PREFIX "/usr" CACHE STRING "CMake default install prefix, set to /usr on Unix/Linux")
+	ELSE()
+		MESSAGE(FATAL_ERROR "CMAKE_INSTALL_PREFIX is not set")
+	ENDIF()
 ENDIF()
 
 # Project name and version
 PROJECT(dv-example-cpp C CXX)
 SET(PROJECT_VERSION_MAJOR 1)
-SET(PROJECT_VERSION_MINOR 9)
-SET(PROJECT_VERSION_PATCH 9)
+SET(PROJECT_VERSION_MINOR 0)
+SET(PROJECT_VERSION_PATCH 0)
 SET(PROJECT_VERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH})
 
 # Define installation paths
@@ -26,9 +26,9 @@ INCLUDE(GNUInstallDirs)
 
 # Custom CMake base module
 SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
-        ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATAROOTDIR}/dv /usr/${CMAKE_INSTALL_DATAROOTDIR}/dv
-        ${CMAKE_INSTALL_PREFIX}/share/dv /usr/share/dv
-        /usr/local/${CMAKE_INSTALL_DATAROOTDIR}/dv /usr/local/share/dv)
+	${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATAROOTDIR}/dv /usr/${CMAKE_INSTALL_DATAROOTDIR}/dv
+	${CMAKE_INSTALL_PREFIX}/share/dv /usr/share/dv
+	/usr/local/${CMAKE_INSTALL_DATAROOTDIR}/dv /usr/local/share/dv)
 
 # Basic setup
 INCLUDE(dv-modules)
@@ -48,9 +48,9 @@ SET(CMAKE_INSTALL_RPATH ${DV_MODULES_DIR})
 ADD_LIBRARY(example SHARED ExampleModule.cpp)
 
 SET_TARGET_PROPERTIES(example
-        PROPERTIES
-        PREFIX "user_"
-        )
+	PROPERTIES
+	PREFIX "user_"
+)
 
 TARGET_LINK_LIBRARIES(example ${DV_LIBS})
 

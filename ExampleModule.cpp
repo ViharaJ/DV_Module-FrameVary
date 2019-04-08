@@ -1,34 +1,26 @@
-#include "ExampleModule.h"
+#include "ExampleModule.hpp"
 
-#include <iostream>
+#include <dv-sdk/data/event.hpp>
 
-void ExampleModule::run(const libcaer::events::EventPacketContainer &in) {
-    long printInterval = config["printInterval"].getValue<dv::ConfigVariant::INTEGER>();
+void ExampleModule::run() {
+	auto packet = inputs.get<dv::EventPacket>("events");
 
-    auto packet = std::static_pointer_cast<const libcaer::events::PolarityEventPacket>(in.findEventPacketByType(POLARITY_EVENT));
+	auto printInterval = config.get<dv::Config::AttributeType::INT>("printInterval");
 
-    if (!packet) {
-        return;
-    }
+	for (const auto &event : packet) {
+		if (event.polarity()) {
+			numberOfPositiveEvents += 1;
+		}
+		else {
+			numberOfNegativeEvents += 1;
+		}
 
-    for (const auto &event : *packet) {
-        if (!event.isValid()) {
-            return;
-        }
+		if (((numberOfPositiveEvents + numberOfNegativeEvents) % printInterval) == 0) {
+			log.info << "Processed " << numberOfPositiveEvents << " positive events and " << numberOfNegativeEvents
+					 << " negative events." << dv::logEnd;
 
-        if (event.getPolarity()) {
-            numberOfPositiveEvents += 1;
-        } else {
-            numberOfNegativeEvents += 1;
-        }
-
-        if ((numberOfPositiveEvents + numberOfNegativeEvents) % printInterval == 0) {
-            log.info << "Processed " << numberOfPositiveEvents << " positive events" << " and "
-                << numberOfNegativeEvents << " negative events" << dv::logEnd;
-
-            log.info.format("Positive to negative ratio: %.3f",
-                            (((double)numberOfPositiveEvents) / ((double) numberOfNegativeEvents)));
-        }
-    }
-
+			log.info.format("Positive to negative ratio: %.3f",
+				(static_cast<double>(numberOfPositiveEvents) / static_cast<double>(numberOfNegativeEvents)));
+		}
+	}
 }
