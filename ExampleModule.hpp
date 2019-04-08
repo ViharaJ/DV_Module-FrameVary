@@ -24,7 +24,7 @@ public:
 				"Interval in number of events between consecutive printing of the event number.", 10000));
 	}
 
-	void run();
+	void run() override;
 };
 
 registerModuleClass(ExampleModule)
