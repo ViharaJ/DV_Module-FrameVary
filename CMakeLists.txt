@@ -1,5 +1,5 @@
-# Init CMake (require at least version 2.8.12)
-CMAKE_MINIMUM_REQUIRED(VERSION 2.8.12)
+# Init CMake (require at least version 3.8.0)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.8.0)
 
 # General build settings
 IF (NOT CMAKE_BUILD_TYPE)
@@ -15,11 +15,10 @@ IF (NOT CMAKE_INSTALL_PREFIX)
 ENDIF()
 
 # Project name and version
-PROJECT(dv-example-cpp C CXX)
-SET(PROJECT_VERSION_MAJOR 1)
-SET(PROJECT_VERSION_MINOR 0)
-SET(PROJECT_VERSION_PATCH 0)
-SET(PROJECT_VERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH})
+PROJECT(dv-example-cpp
+	VERSION 1.0.0
+	HOMEPAGE_URL "https://gitlab.com/inivation/dv-example-cpp/"
+	LANGUAGES C CXX)
 
 # Define installation paths
 INCLUDE(GNUInstallDirs)
