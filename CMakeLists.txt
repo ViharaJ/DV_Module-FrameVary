@@ -17,7 +17,6 @@ ENDIF()
 # Project name and version
 PROJECT(dv-example-cpp
 	VERSION 1.0.0
-	HOMEPAGE_URL "https://gitlab.com/inivation/dv-example-cpp/"
 	LANGUAGES C CXX)
 
 # Define installation paths
