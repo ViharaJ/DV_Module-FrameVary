@@ -1,6 +1,7 @@
 #ifndef DV_EXAMPLE_MODULE_HPP_
 #define DV_EXAMPLE_MODULE_HPP_
 
+#include <dv-sdk/data/event.hpp>
 #include <dv-sdk/module.hpp>
 
 class ExampleModule : public dv::ModuleBase {

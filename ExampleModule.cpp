@@ -1,7 +1,5 @@
 #include "ExampleModule.hpp"
 
-#include <dv-sdk/data/event.hpp>
-
 void ExampleModule::run() {
 	auto packet = inputs.get<dv::EventPacket>("events");
 
