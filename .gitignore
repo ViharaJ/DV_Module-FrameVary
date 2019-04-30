@@ -1,14 +1,36 @@
+# Eclipse
 .config
-.idea
-cmake-build-debug
-cmake-build-release
+
+# VS Code
+*.user
+
+# Code blocks
+*.cbp
+
+# CLion
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+
+# CMake generated
+cmake-build-*
 CMakeFiles
 CMakeCache.txt
-*.so
-*.dylib
-cmake-build-*
 Makefile
 cmake_install.cmake
 install_manifest.txt
-*.cbp
-*.user
+
+# dynamic libraries
+*.so
+*.dylib
+
