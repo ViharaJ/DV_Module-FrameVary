@@ -5,6 +5,7 @@ cmake-build-release
 CMakeFiles
 CMakeCache.txt
 *.so
+*.dylib
 cmake-build-*
 Makefile
 cmake_install.cmake
