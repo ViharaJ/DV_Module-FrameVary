@@ -5,11 +5,13 @@ Use this as a starting point to develop your own DV Toolkit modules.
 
 ### Getting started
 
+**Documentation: [inivation.gitlab.io/dv-docs](https://inivation.gitlab.io/dv-docs)**
+
 **Configure, build and install:**
 *(Make sure you have the newest dv-runtime installed)*
 
 ```sh
- cmake -DCMAKE_INSTALL_PREFIX=/usr .
+ cmake .
  make
  sudo make install
 ```
@@ -29,8 +31,6 @@ functions in `ExampleModule.hpp`.
 invocation at the bottom of the file too.
 5. Change the run() function in `ExampleModule.cpp` to implement your own algorithms.
 
-**Add a configuration option**
+### More information
 
-In the static function `getConfigOptions` you get a map-like object as an argument. Use its `add(Key, ConfigOption)`
-function to create new configuration options that can be used later on. Config options can be generated with
-`dv::ConfigOption::intOption`, `dv::ConfigOption::floatOption` and so on.
+Get the full documentation on how to write modules on [inivation.gitlab.io/dv-docs](https://inivation.gitlab.io/dv-docs).
