@@ -21,11 +21,11 @@ public:
 	}
 
 	void run() override {
-        auto inData = inputs.getEventInput("events").events();
+        auto printInterval = config.getInt("printInterval");
 
-        auto printInterval = config.get<dv::Config::AttributeType::INT>("printInterval");
+		auto events = inputs.getEventInput("events").events();
 
-        for (const auto &event : inData) {
+		for (const auto &event : events) {
             if (event.polarity()) {
                 numberOfEvents += 1;
 
