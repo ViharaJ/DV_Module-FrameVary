@@ -5,7 +5,7 @@ Use this as a starting point to develop your own DV Toolkit modules.
 
 ### Getting started
 
-**Documentation: [inivation.gitlab.io/dv-docs](https://inivation.gitlab.io/dv-docs)**
+**Documentation: [inivation.gitlab.io/dv/dv-docs](https://inivation.gitlab.io/dv/dv-docs)**
 
 **Configure, build and install:**
 *(Make sure you have the newest dv-runtime installed)*
@@ -33,4 +33,4 @@ invocation at the bottom of the file too.
 
 ### More information
 
-Get the full documentation on how to write modules on [inivation.gitlab.io/dv-docs](https://inivation.gitlab.io/dv-docs).
+Get the full documentation on how to write modules on [inivation.gitlab.io/dv/dv-docs](https://inivation.gitlab.io/dv/dv-docs).
