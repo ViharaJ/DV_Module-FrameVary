@@ -16,7 +16,7 @@ public:
 	static void getConfigOptions(dv::RuntimeConfig &config) {
 		config.add("printInterval",
 			dv::ConfigOption::intOption(
-				"Interval in number of events between consecutive printing of the event number.", 10000));
+				"Interval in number of events between consecutive printing of the event number.", 10000, 1, INT_MAX));
 	}
 
 	void run() override {
