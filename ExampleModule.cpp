@@ -5,15 +5,15 @@ private:
 	long numberOfEvents = 0;
 
 public:
-	static void addInputs(dv::InputDefinitionList &in) {
+	static void initInputs(dv::InputDefinitionList &in) {
 		in.addEventInput("events");
 	}
 
-	static const char *getDescription() {
+	static const char *initDescription() {
 		return ("This is an example module that counts positive events and logs the number to DV logging.");
 	}
 
-	static void getConfigOptions(dv::RuntimeConfig &config) {
+	static void initConfigOptions(dv::RuntimeConfig &config) {
 		config.add("printInterval",
 			dv::ConfigOption::intOption(
 				"Interval in number of events between consecutive printing of the event number.", 10000, 1, INT_MAX));
