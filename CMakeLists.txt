@@ -41,7 +41,7 @@ INCLUDE(dv-modules)
 DV_MODULE_SETUP()
 
 # Set full RPATH, modules are libraries for DV
-SET(CMAKE_INSTALL_RPATH ${DV_MODULES_DIR})
+SET(CMAKE_INSTALL_RPATH ${USER_LOCAL_PREFIX}/${DV_MODULES_DIR})
 
 # Compile this module (standard C++ file, no additional dependencies)
 ADD_LIBRARY(example SHARED ExampleModule.cpp)
