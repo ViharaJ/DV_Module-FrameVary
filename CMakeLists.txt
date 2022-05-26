@@ -6,7 +6,7 @@ PROJECT(dv-example-cpp
 	VERSION 1.0.0
 	LANGUAGES C CXX)
 
-FIND_PACKAGE(dv 2.0.0 REQUIRED)
+FIND_PACKAGE(dv 1.5.0 REQUIRED)
 
 # Compile this module (standard C++ file, no additional dependencies)
 ADD_LIBRARY(example SHARED ExampleModule.cpp)
