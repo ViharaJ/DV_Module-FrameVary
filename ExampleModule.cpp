@@ -1,9 +1,6 @@
 #include <dv-sdk/module.hpp>
 
 class ExampleModule : public dv::ModuleBase {
-private:
-	long numberOfEvents = 0;
-
 public:
 	static void initInputs(dv::InputDefinitionList &in) {
 		in.addEventInput("events");
@@ -26,14 +23,17 @@ public:
 
 		for (const auto &event : events) {
 			if (event.polarity()) {
-				numberOfEvents += 1;
+				mNumberOfEvents += 1;
 
-				if (numberOfEvents % printInterval == 0) {
-					log.info << "Processed " << numberOfEvents << " positive events" << dv::logEnd;
+				if (mNumberOfEvents % printInterval == 0) {
+					log.info << "Processed " << mNumberOfEvents << " positive events" << dv::logEnd;
 				}
 			}
 		}
 	}
+
+private:
+	long mNumberOfEvents = 0;
 };
 
 registerModuleClass(ExampleModule)
