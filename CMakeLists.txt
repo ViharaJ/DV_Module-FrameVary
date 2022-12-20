@@ -1,5 +1,5 @@
-# Init CMake (require at least version 3.16)
-CMAKE_MINIMUM_REQUIRED(VERSION 3.16)
+# Init CMake (require at least version 3.22)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.22)
 
 # Project name and version
 PROJECT(dv-example-cpp
@@ -15,6 +15,8 @@ SET_TARGET_PROPERTIES(example
 	PROPERTIES
 	PREFIX "user_"
 )
+
+TARGET_COMPILE_OPTIONS(example PRIVATE ${SYSTEM_WARN_CXX_FLAGS})
 
 TARGET_LINK_LIBRARIES(example PRIVATE dv::sdk)
 
