@@ -1,36 +1,36 @@
-# Eclipse
-.config
-
-# VS Code
-*.user
-
-# Code blocks
+**/.project
+*.a
 *.cbp
-
-# CLion
-.idea/**/workspace.xml
-.idea/**/tasks.xml
-.idea/**/usage.statistics.xml
-.idea/**/dictionaries
-.idea/**/shelf
-.idea/**/contentModel.xml
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
-.idea/**/dbnavigator.xml
-
-# CMake generated
-cmake-build-*
-CMakeFiles
+*.dll*
+*.dylib*
+*.gch
+*.idea
+*.log
+*.pc
+*.so*
+*.swo
+*.swp
+*.user
+*~
+.cmake/*
+/*.sh
+/CMakeDoxy*
+/CPack*
+/_CPack_Packages/
+/build/
+/build-*/
+/cmake-build-*/
+/install_manifest.txt
 CMakeCache.txt
+CMakeFiles/
 Makefile
 cmake_install.cmake
-install_manifest.txt
-
-# dynamic libraries
-*.so
-*.dylib
-
+core*
+!*core/
+.ipynb_*
+__pycache__
+dist
+*.egg-info
+.eggs
+python/tests/test-calibration.json
+python/tests/test-write.aedat4

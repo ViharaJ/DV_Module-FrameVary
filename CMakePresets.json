@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "jetson-release",
+      "displayName": "Jetson Release Config",
+      "description": "Release build using Ninja generator",
+      "generator": "Ninja",
+      "toolchainFile": "$penv{OE_CMAKE_TOOLCHAIN_FILE}",
+      "binaryDir": "${sourceDir}/build-release",
+      "installDir": "$penv{OECORE_TARGET_SYSROOT}/usr",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "USER_LOCAL_PREFIX": "/usr"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "iniVation-Jetson-SDK"
+        }
+      }
+    },
+    {
+      "name": "jetson-debug",
+      "displayName": "Jetson Debug Config",
+      "description": "Debug build using Ninja generator",
+      "generator": "Ninja",
+      "toolchainFile": "$penv{OE_CMAKE_TOOLCHAIN_FILE}",
+      "binaryDir": "${sourceDir}/build-debug",
+      "installDir": "$penv{OECORE_TARGET_SYSROOT}/usr",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "USER_LOCAL_PREFIX": "/usr"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "iniVation-Jetson-SDK"
+        }
+      }
+    }
+  ]
+}
